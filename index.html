@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOUIS BUTRON | THE LEGEND</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fuente más urbana y pesada -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Pantalla de Carga Épica Avanzada -->
+    <div id="epic-loader">
+        <div class="loader-bg-glow"></div>
+        <div class="loader-content">
+            <p class="loader-subtitle">ACOMPAÑAME EN ESTE VIAJE</p>
+            <h1 class="loader-glitch-title" data-text="LOUIS BUTRON">LOUIS BUTRON</h1>
+            
+            <div class="loader-progress-wrapper">
+                <div class="loader-bar-container">
+                    <div id="loader-bar"></div>
+                </div>
+                <div class="loader-info-flex">
+                    <span class="loader-status-text">CARGANDO ENTORNO 3D</span>
+                    <span id="loader-percentage">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas 3D Épico -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Interfaz de Usuario (UI) -->
+    <div class="overlay" id="main-content" style="opacity: 0; transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);">
+        <!-- Menú Lateral Vertical -->
+        <aside class="side-nav">
+            <div class="menu-item active" onclick="showSection('inicio')">INICIO</div>
+            <div class="menu-item" onclick="showSection('galeria')">GALERÍA</div>
+            <div class="menu-item" onclick="showSection('musica')">MÚSICA</div>
+            <div class="menu-item" onclick="showSection('tour')">TOUR</div>
+            <div class="menu-item" onclick="showSection('contacto')">CONTACTO</div>
+        </aside>
+
+        <!-- Título Principal Gigante -->
+        <main class="hero-epic">
+            <div class="glitch-wrapper">
+                <h1 class="glitch" data-text="LOUIS BUTRON">LOUIS BUTRON</h1>
+            </div>
+            <p class="sub-title-hero">THE AFROBEAT EXPERIENCE</p>
+            <div class="scroll-ind">DESPLAZAR <span></span></div>
+        </main>
+
+       <!-- Sección de Galería Épica (6 Fotos) -->
+        <section id="seccion-galeria" class="gallery-section" style="display: none;">
+            <div class="gallery-header">
+                <span class="gallery-subtitle">VISUAL ARCHIVES</span>
+                <h2 class="gallery-title" data-text="GALERÍA ÉPICA">GALERÍA ÉPICA</h2>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Item 1 -->
+                <div class="gallery-item" onclick="openLightbox('imagen1.jpg', 'ESTUDIO DE GRABACIÓN - LAGOS')">
+                    <img src="imagen1.jpg" alt="Estudio">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <span class="tag">STUDIO SESSIONS</span>
+                            <h3>ESTUDIO DE GRABACIÓN</h3>
+                            <p>Creando los próximos anthems de Afrobeats.</p>
+                        </div>
+                    </div>
+                    <div class="corner-glow"></div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-item" onclick="openLightbox('imagen2.jpg', 'RODAJE DE VIDEO - BACKSTAGE')">
+                    <img src="imagen2.jpg" alt="Rodaje">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <span class="tag">BACKSTAGE</span>
+                            <h3>RODAJE OFICIAL</h3>
+                            <p>Detrás de cámaras de las producciones visuales.</p>
+                        </div>
+                    </div>
+                    <div class="corner-glow"></div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-item" onclick="openLightbox('imagen3.jpg', 'SHOW EN VIVO - HEADLINER')">
+                    <img src="imagen3.jpg
+                    " alt="En Vivo">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <span class="tag">LIVE PERFORMANCE</span>
+                            <h3>STAGE CRUSHERS</h3>
+                            <p>La energía desatada frente a miles de almas.</p>
+                        </div>
+                    </div>
+                    <div class="corner-glow"></div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="gallery-item" onclick="openLightbox('imagen4.jpg', 'VIP & LIFESTYLE')">
+                    <img src="imagen4.jpg" alt="VIP">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <span class="tag">LIFESTYLE</span>
+                            <h3>VIP EXPERIENCE</h3>
+                            <p>Exclusividad y movimiento constante.</p>
+                        </div>
+                    </div>
+                    <div class="corner-glow"></div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="gallery-item" onclick="openLightbox('imagen5.jpg', 'PRODUCCIÓN MUSICAL')">
+                    <img src="imagen5.jpg" alt="Producción">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <span class="tag">BEATMAKING</span>
+                            <h3>FL STUDIO LAB</h3>
+                            <p>Dándole forma a las frecuencias pesadas.</p>
+                        </div>
+                    </div>
+                    <div class="corner-glow"></div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="gallery-item" onclick="openLightbox('imagen6.jpg', 'PRENSA Y MEDIOS')">
+                    <img src="imagen6.jpg" alt="Prensa">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <span class="tag">PRESS KIT</span>
+                            <h3>EXCLUSIVE DROP</h3>
+                            <p>Momentos capturados para la historia.</p>
+                        </div>
+                    </div>
+                    <div class="corner-glow"></div>
+                </div>
+            </div>
+        </section>
+
+     <!-- Sección de Música Épica con Botones Elegantes -->
+        <section id="seccion-musica" class="music-section" style="display: none;">
+            <div class="music-header">
+                <span class="music-subtitle">SOUND ARCHIVES & ANTHEMS</span>
+                <h2 class="music-title" data-text="MÚSICA">MÚSICA</h2>
+            </div>
+            
+            <div class="music-grid">
+                <!-- Track 1 -->
+                <div class="music-card">
+                    <div class="music-cover-wrapper">
+                        <img src="imagen1.jpg" alt="Lagos Nights" class="music-cover">
+                        <div class="eq-overlay">
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                        </div>
+                    </div>
+                    <div class="music-info">
+                        <span class="tag-track">NEW RELEASE • AFROBEATS</span>
+                        <h3>LAGOS NIGHTS</h3>
+                        <p>Frecuencias pesadas y grooves nocturnos.</p>
+                        <div class="music-actions">
+                            <a href="#" class="btn-platform btn-spotify">SPOTIFY</a>
+                            <a href="#" class="btn-platform btn-apple">APPLE MUSIC</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track 2 -->
+                <div class="music-card">
+                    <div class="music-cover-wrapper">
+                        <img src="imagen5.jpg" alt="Urban Frequencies" class="music-cover">
+                        <div class="eq-overlay">
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                        </div>
+                    </div>
+                    <div class="music-info">
+                        <span class="tag-track">PRODUCER DROP • REGGAETON</span>
+                        <h3>URBAN FREQUENCIES</h3>
+                        <p>El poder del beat en su máxima expresión.</p>
+                        <div class="music-actions">
+                            <a href="#" class="btn-platform btn-spotify">SPOTIFY</a>
+                            <a href="#" class="btn-platform btn-apple">APPLE MUSIC</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track 3 -->
+                <div class="music-card">
+                    <div class="music-cover-wrapper">
+                        <img src="imagen3.jpg" alt="Afro Vibe" class="music-cover">
+                        <div class="eq-overlay">
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                        </div>
+                    </div>
+                    <div class="music-info">
+                        <span class="tag-track">HIT SINGLE • AFROBEATS</span>
+                        <h3>ATLÁNTICO GROOVE</h3>
+                        <p>Conexión directa con la pista de baile.</p>
+                        <div class="music-actions">
+                            <a href="#" class="btn-platform btn-spotify">SPOTIFY</a>
+                            <a href="#" class="btn-platform btn-apple">APPLE MUSIC</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track 4 -->
+                <div class="music-card">
+                    <div class="music-cover-wrapper">
+                        <img src="imagen6.jpg" alt="Dark Session" class="music-cover">
+                        <div class="eq-overlay">
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                        </div>
+                    </div>
+                    <div class="music-info">
+                        <span class="tag-track">EXCLUSIVE • REMIX</span>
+                        <h3>MIDNIGHT RUN</h3>
+                        <p>Atmósferas oscuras y bajos profundos.</p>
+                        <div class="music-actions">
+                            <a href="#" class="btn-platform btn-spotify">SPOTIFY</a>
+                            <a href="#" class="btn-platform btn-apple">APPLE MUSIC</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+    <!-- Lightbox Visor Épico de Pantalla Completa -->
+        <div id="epic-lightbox">
+            <div class="lightbox-container" onclick="event.stopPropagation()">
+                <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+                <img id="lightbox-img" src="" alt="Ampliada">
+                <div id="lightbox-caption"></div>
+            </div>
+        </div>
+
+        <!-- Elemento flotante inferior -->
+        <div class="floating-status">
+            NUEVO TEMA: "LAGOS NIGHTS" DISPONIBLE
+        </div>
+    </div>
+
+    
+
+    <!-- Librerías de Three.js y Post-Procesado estables -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    
+    <script src="main.js"></script>
+   <script>
+        // Lógica del Preloader Épico
+        window.addEventListener('load', () => {
+            let percentageElem = document.getElementById('loader-percentage');
+            let barElem = document.getElementById('loader-bar');
+            let loaderElem = document.getElementById('epic-loader');
+            let mainContent = document.getElementById('main-content');
+            let currentPercent = 0;
+
+            let loadInterval = setInterval(() => {
+                currentPercent += Math.floor(Math.random() * 6) + 2; 
+                if (currentPercent >= 100) {
+                    currentPercent = 100;
+                    clearInterval(loadInterval);
+
+                    // Transición cinematográfica de salida
+                    setTimeout(() => {
+                        loaderElem.style.opacity = '0';
+                        loaderElem.style.transform = 'scale(1.05)';
+                        loaderElem.style.pointerEvents = 'none';
+                        
+                        setTimeout(() => {
+                            loaderElem.style.display = 'none';
+                        }, 800);
+
+                        // Revelamos la página principal
+                        mainContent.style.opacity = '1';
+                    }, 300);
+                }
+                percentageElem.innerText = currentPercent + '%';
+                barElem.style.width = currentPercent + '%';
+            }, 30);
+        });
+
+        // Control de Secciones (Inicio / Galería / Música) unificado
+        function showSection(sectionName) {
+            const heroEpic = document.querySelector('.hero-epic');
+            const gallerySec = document.querySelector('#seccion-galeria');
+            const musicSec = document.querySelector('#seccion-musica'); // <-- Sección de música agregada
+            const menuItems = document.querySelectorAll('.side-nav .menu-item');
+
+            menuItems.forEach(item => item.classList.remove('active'));
+            
+            // Ocultamos todas las secciones principales por defecto
+            if(heroEpic) heroEpic.style.display = 'none';
+            if(gallerySec) gallerySec.style.display = 'none';
+            if(musicSec) musicSec.style.display = 'none';
+
+            // Mostramos la sección correspondiente según el clic
+            if (sectionName === 'inicio') {
+                if(heroEpic) heroEpic.style.display = 'flex';
+            } else if (sectionName === 'galeria') {
+                if(gallerySec) gallerySec.style.display = 'flex';
+            } else if (sectionName === 'musica') {
+                if(musicSec) musicSec.style.display = 'flex'; // <-- Activamos la visualización de música
+            }
+
+            // Activa visualmente el botón presionado de forma segura
+            if(event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+        
+        // Funciones para el Lightbox Épico de la Galería
+        function openLightbox(imgSrc, captionText) {
+            const lightbox = document.getElementById('epic-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            lightboxImg.src = imgSrc;
+            lightboxCaption.innerText = captionText;
+            lightbox.style.display = 'flex';
+            
+            setTimeout(() => {
+                lightbox.classList.add('active');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('epic-lightbox');
+            lightbox.classList.remove('active');
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
