@@ -14,7 +14,6 @@
     <div id="epic-loader">
         <div class="loader-bg-glow"></div>
         <div class="loader-content">
-            <p class="loader-subtitle">ACOMPAÑAME EN ESTE VIAJE</p>
             <h1 class="loader-glitch-title" data-text="LOUIS BUTRON">LOUIS BUTRON</h1>
             
             <div class="loader-progress-wrapper">
@@ -22,9 +21,14 @@
                     <div id="loader-bar"></div>
                 </div>
                 <div class="loader-info-flex">
-                    <span class="loader-status-text">CARGANDO ENTORNO 3D</span>
+                    <span class="loader-status-text" id="loader-status">ESPERANDO ACCIÓN</span>
                     <span id="loader-percentage">0%</span>
                 </div>
+            </div>
+
+            <!-- Botón interactivo integrado -->
+            <div class="loader-btn-wrapper">
+                <button id="btn-comenzar" class="loader-action-btn">ACOMPÁÑAME EN ESTE VIAJE</button>
             </div>
         </div>
     </div>
@@ -49,7 +53,6 @@
                 <h1 class="glitch" data-text="LOUIS BUTRON">LOUIS BUTRON</h1>
             </div>
             <p class="sub-title-hero">THE AFROBEAT EXPERIENCE</p>
-            
         </main>
 
        <!-- Sección de Galería Épica (6 Fotos) -->
@@ -140,7 +143,7 @@
             </div>
         </section>
 
-     <!-- Sección de Música Épica con Botones Elegantes -->
+        <!-- Sección de Música Épica con Botones Elegantes -->
         <section id="seccion-musica" class="music-section" style="display: none;">
             <div class="music-header">
                 <span class="music-subtitle">SOUND ARCHIVES & ANTHEMS</span>
@@ -238,6 +241,7 @@
             </div>
         </section>
 
+        <!-- Sección Tour Completa -->
         <div id="seccion-tour" class="tour-container" style="display: none;">
             <div class="tour-header">
                 <h2 class="tour-title">PRÓXIMOS EVENTOS</h2>
@@ -298,6 +302,7 @@
             </div>
         </div>
 
+        <!-- Sección Contacto Completa -->
         <div id="seccion-contacto" class="contact-container" style="display: none;">
             <div class="contact-header">
                 <h2 class="contact-title">CONEXIÓN DIRECTA</h2>
@@ -370,12 +375,54 @@
             </div>
         </div>
 
-        <!-- Elemento flotante inferior -->
-        <div class="floating-status">
-            NUEVO TEMA: "LAGOS NIGHTS" DISPONIBLE
-        </div>
+        <!-- Elemento flotante inferior con enlace a Spotify -->
+        <a href="https://open.spotify.com/artist/TU_ENLACE_DE_SPOTIFY" target="_blank" class="floating-status">
+            NUEVO TEMA: "EN QUILLA" DISPONIBLE
+        </a>
 
     </div>
+
+  <!-- Elemento de audio oculto -->
+<audio id="background-audio" loop>
+    <source src="tu-cancion.wav" type="audio/wav">
+    Tu navegador no soporta el elemento de audio.
+</audio>
+
+<script>
+    const audio = document.getElementById('background-audio');
+    
+    // Ajustar el volumen (Va de 0.0 a 1.0. Aquí está al 30%)
+    audio.volume = 0.3;
+
+    let estabaReproduciendo = false;
+
+    // Iniciar reproducción al primer clic del usuario
+    document.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play().catch(error => {
+                console.log("Reproducción bloqueada:", error);
+            });
+        }
+    }, { once: true });
+
+    // Controlar visibilidad de la pestaña
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            if (!audio.paused) {
+                estabaReproduciendo = true;
+                audio.pause();
+            } else {
+                estabaReproduciendo = false;
+            }
+        } else {
+            if (estabaReproduciendo) {
+                audio.play().catch(error => {
+                    console.log("No se pudo reanudar automáticamente:", error);
+                });
+            }
+        }
+    });
+</script>
 
     <!-- Librerías de Three.js y Post-Procesado estables -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -388,19 +435,32 @@
     
     <script src="main.js"></script>
     <script>
-        // Lógica del Preloader Épico
-        window.addEventListener('load', () => {
+        // Lógica del Preloader Épico activado por el botón
+        document.getElementById('btn-comenzar').addEventListener('click', function() {
+            this.style.pointerEvents = 'none';
+            this.textContent = 'INICIANDO VIAJE...';
+            
             let percentageElem = document.getElementById('loader-percentage');
             let barElem = document.getElementById('loader-bar');
             let loaderElem = document.getElementById('epic-loader');
             let mainContent = document.getElementById('main-content');
+            let statusText = document.getElementById('loader-status');
+            let audio = document.getElementById('background-audio');
             let currentPercent = 0;
+
+            statusText.textContent = 'CARGANDO RECURSOS';
 
             let loadInterval = setInterval(() => {
                 currentPercent += Math.floor(Math.random() * 6) + 2; 
                 if (currentPercent >= 100) {
                     currentPercent = 100;
                     clearInterval(loadInterval);
+                    statusText.textContent = '¡LISTO!';
+
+                    // Reproducir la música justo al terminar la carga tras hacer clic
+                    audio.play().catch(error => {
+                        console.log("Reproducción automática bloqueada por políticas del navegador: ", error);
+                    });
 
                     // Transición cinematográfica de salida
                     setTimeout(() => {
@@ -480,5 +540,8 @@
         }
     </script>
 
+    
+
+    
 </body>
 </html>

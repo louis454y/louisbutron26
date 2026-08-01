@@ -1264,3 +1264,105 @@ h1.glitch::after {
     background: rgba(255, 255, 255, 0.2);
     border-radius: 3px;
 }
+
+@media screen and (min-width: 769px) {
+    .floating-status {
+        position: fixed;
+        bottom: 30px;
+        right: 40px;
+        transform: none;
+        z-index: 100;
+    }
+}
+
+/* Estilo base y animación de entrada para el botón flotante */
+a.floating-status {
+    position: relative;
+    display: inline-block;
+    padding: 12px 24px;
+    text-decoration: none;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    border: 1px solid #1DB954; /* Color verde Spotify o el tono neón que prefieras */
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(29, 185, 84, 0.2);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: flotarYBrillar 3s ease-in-out infinite;
+}
+
+/* Efecto al pasar el cursor (Hover) */
+a.floating-status:hover {
+    background: #1DB954;
+    color: #000000;
+    box-shadow: 0 0 25px rgba(29, 185, 84, 0.6);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* Animación continua de flotación y parpadeo de luz */
+@keyframes flotarYBrillar {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 0 15px rgba(29, 185, 84, 0.2);
+    }
+    50% {
+        transform: translateY(-6px);
+        box-shadow: 0 0 25px rgba(29, 185, 84, 0.5);
+    }
+}
+
+/* Posicionamiento exclusivo para pantallas de escritorio */
+@media screen and (min-width: 769px) {
+    a.floating-status {
+        position: fixed;
+        bottom: 30px;
+        right: 40px;
+        z-index: 100;
+    }
+}
+
+
+@media screen and (min-width: 769px) {
+    a.floating-status {
+        position: fixed;
+        bottom: 12px; /* Reducido para que baje casi al borde de la pantalla */
+        right: 40px;
+        z-index: 100;
+    }
+}
+
+/* --- ESTILOS DEL BOTÓN INFERIOR DE CARGA --- */
+.loader-btn-wrapper {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.loader-action-btn {
+    font-family: 'Inter', sans-serif;
+    background: rgba(0, 255, 204, 0.1);
+    border: 2px solid #00ffcc;
+    color: #00ffcc;
+    padding: 12px 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+}
+
+.loader-action-btn:hover {
+    background: #00ffcc;
+    color: #000000;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.7);
+    transform: translateY(-2px) scale(1.03);
+}

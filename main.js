@@ -162,3 +162,43 @@ function render() {
 
 
         
+        
+        document.getElementById('btn-comenzar').addEventListener('click', () => {
+    const audio = document.getElementById('background-audio');
+    const loaderElem = document.getElementById('epic-loader');
+    const mainContent = document.getElementById('main-content');
+
+    // Reproducir la música tras la interacción del usuario
+    audio.play().catch(error => {
+        console.log("Error al reproducir audio: ", error);
+    });
+
+    // Transición cinematográfica de salida del preloader
+    loaderElem.style.opacity = '0';
+    loaderElem.style.transform = 'scale(1.05)';
+    loaderElem.style.pointerEvents = 'none';
+    
+    setTimeout(() => {
+        loaderElem.style.display = 'none';
+    }, 800);
+
+    // Revelar contenido principal
+    mainContent.style.opacity = '1';
+});
+
+// Pausar y reanudar la música al cambiar de pestaña
+document.addEventListener('visibilitychange', () => {
+    const audio = document.getElementById('background-audio');
+    if (document.hidden) {
+        audio.pause();
+    } else {
+        // Solo reanuda si el usuario ya había pasado la pantalla de carga
+        const loaderElem = document.getElementById('epic-loader');
+        if (loaderElem.style.display === 'none') {
+            audio.play().catch(e => console.log(e));
+        }
+    }
+});
+
+
+
