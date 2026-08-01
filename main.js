@@ -125,3 +125,40 @@ function render() {
     composer.render();
 }
 
+
+
+// Control de Secciones unificado
+        function showSection(sectionName) {
+            const heroEpic = document.querySelector('.hero-epic');
+            const gallerySec = document.querySelector('#seccion-galeria');
+            const musicSec = document.querySelector('#seccion-musica');
+            const tourSec = document.querySelector('#seccion-tour'); // <-- Sección de Tour añadida
+            const menuItems = document.querySelectorAll('.side-nav .menu-item');
+
+            menuItems.forEach(item => item.classList.remove('active'));
+            
+            // Ocultamos todas las secciones principales por defecto
+            if(heroEpic) heroEpic.style.display = 'none';
+            if(gallerySec) gallerySec.style.display = 'none';
+            if(musicSec) musicSec.style.display = 'none';
+            if(tourSec) tourSec.style.display = 'none'; // <-- Ocultar tour
+
+            // Mostramos la sección correspondiente según el clic
+            if (sectionName === 'inicio') {
+                if(heroEpic) heroEpic.style.display = 'flex';
+            } else if (sectionName === 'galeria') {
+                if(gallerySec) gallerySec.style.display = 'flex';
+            } else if (sectionName === 'musica') {
+                if(musicSec) musicSec.style.display = 'flex';
+            } else if (sectionName === 'tour') {
+                if(tourSec) tourSec.style.display = 'flex'; // <-- Activar tour
+            }
+
+            // Activa visualmente el botón presionado de forma segura
+            if(event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+
+
+        

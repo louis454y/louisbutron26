@@ -821,3 +821,446 @@ h1.glitch::after {
     box-shadow: 0 0 15px rgba(250, 45, 72, 0.4);
     transform: translateY(-2px);
 }
+
+
+/* --- CORRECCIÓN DEFINITIVA DE SCROLL EN SECCIÓN MÚSICA --- */
+.music-section {
+    height: auto !important;
+    max-height: 85vh;
+    overflow-y: auto !important;
+    padding-bottom: 40px;
+}
+
+.music-grid {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-bottom: 20px;
+}
+
+/* Estilo elegante para la barra de desplazamiento */
+.music-section::-webkit-scrollbar {
+    width: 5px;
+}
+
+.music-section::-webkit-scrollbar-thumb {
+    background: #00fff9;
+    border-radius: 4px;
+}
+
+
+/* --- SOLUCIÓN TOTAL SCROLL MÓVIL MÚSICA --- */
+@media screen and (max-width: 768px) {
+    .music-section {
+        grid-column: 1 !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow-y: visible !important;
+        padding: 10px 15px 80px 15px !important;
+    }
+
+    .music-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+        max-height: none !important;
+        overflow-y: visible !important;
+        width: 100% !important;
+        padding-right: 0 !important;
+    }
+
+    .music-card {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Contenedor general del Tour */
+.tour-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.tour-header {
+    text-align: center;
+}
+
+.tour-title {
+    font-size: 2.5rem;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.tour-subtitle {
+    color: #aaa;
+    font-size: 1rem;
+}
+
+/* Cuadrícula de eventos */
+.tour-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Tarjeta individual de cada concierto */
+.tour-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(18, 18, 18, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px 25px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.tour-card:hover {
+    border-color: #00ffcc; /* Color neón al pasar el cursor */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 255, 204, 0.15);
+}
+
+/* Caja de la fecha */
+.tour-date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 80px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.tour-day {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1;
+}
+
+.tour-month {
+    font-size: 0.85rem;
+    color: #00ffcc;
+    font-weight: 600;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+/* Información del evento */
+.tour-info {
+    flex: 1;
+    padding: 0 30px;
+}
+
+.tour-info h3 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.tour-location, .tour-venue {
+    color: #999;
+    font-size: 0.95rem;
+    margin: 2px 0;
+}
+
+.tour-location i {
+    color: #00ffcc;
+    margin-right: 6px;
+}
+
+/* Acciones y botones */
+.tour-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    min-width: 150px;
+}
+
+.tour-status {
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tour-status.available {
+    color: #00ffcc;
+}
+
+.btn-ticket {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #00ffcc;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.btn-ticket:hover {
+    background: #00ffcc;
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+}
+
+.btn-ticket.disabled {
+    border-color: #555;
+    color: #777;
+    pointer-events: none;
+}
+
+/* Adaptabilidad para celulares (Responsive) */
+@media (max-width: 768px) {
+    .tour-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .tour-info {
+        padding: 0;
+    }
+    .tour-action {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+
+/* Contenedor general de Contacto */
+.contact-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.contact-header {
+    text-align: center;
+}
+
+.contact-title {
+    font-size: 2.5rem;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.contact-subtitle {
+    color: #aaa;
+    font-size: 1rem;
+}
+
+/* Cuadrícula de 2 columnas */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Tarjetas de Contenedores */
+.social-card, .form-card {
+    background: rgba(18, 18, 18, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.social-card:hover, .form-card:hover {
+    border-color: #00ffcc;
+    box-shadow: 0 8px 25px rgba(0, 255, 204, 0.1);
+}
+
+.social-card h3, .form-card h3 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.social-desc {
+    color: #999;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* Cuadrícula de botones de redes sociales */
+.social-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.social-btn i {
+    font-size: 1.2rem;
+}
+
+/* Colores específicos flotantes para cada red */
+.social-btn.instagram:hover { background: #E1306C; border-color: #E1306C; box-shadow: 0 0 15px rgba(225, 48, 108, 0.4); }
+.social-btn.tiktok:hover { background: #00f2fe; color: #000; border-color: #00f2fe; box-shadow: 0 0 15px rgba(0, 242, 254, 0.4); }
+.social-btn.youtube:hover { background: #FF0000; border-color: #FF0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); }
+.social-btn.facebook:hover { background: #1877F2; border-color: #1877F2; box-shadow: 0 0 15px rgba(24, 119, 242, 0.4); }
+
+.direct-booking {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+.email-link {
+    color: #00ffcc;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 4px;
+}
+
+.email-link:hover {
+    text-decoration: underline;
+}
+
+/* Estilos del Formulario */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    color: #aaa;
+    letter-spacing: 0.5px;
+}
+
+.input-group input, .input-group textarea {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: #00ffcc;
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+}
+
+.btn-submit {
+    background: #00ffcc;
+    color: #000;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-submit:hover {
+    background: #00cca3;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Adaptabilidad para Celulares */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .social-links-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+#seccion-contacto {
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    padding-bottom: 40px;
+}
+
+/* Opcional para que la barra de desplazamiento se vea moderna y oscura */
+#seccion-contacto::-webkit-scrollbar {
+    width: 6px;
+}
+#seccion-contacto::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+#seccion-musica, #seccion-galeria, #seccion-tour, #seccion-contacto {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    box-sizing: border-box;
+}
+
+/* Scrollbar moderno para todas las secciones */
+#seccion-musica::-webkit-scrollbar,
+#seccion-galeria::-webkit-scrollbar,
+#seccion-tour::-webkit-scrollbar,
+#seccion-contacto::-webkit-scrollbar {
+    width: 6px;
+}
+#seccion-musica::-webkit-scrollbar-thumb,
+#seccion-galeria::-webkit-scrollbar-thumb,
+#seccion-tour::-webkit-scrollbar-thumb,
+#seccion-contacto::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}

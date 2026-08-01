@@ -49,7 +49,7 @@
                 <h1 class="glitch" data-text="LOUIS BUTRON">LOUIS BUTRON</h1>
             </div>
             <p class="sub-title-hero">THE AFROBEAT EXPERIENCE</p>
-            <div class="scroll-ind">DESPLAZAR <span></span></div>
+            
         </main>
 
        <!-- Sección de Galería Épica (6 Fotos) -->
@@ -88,8 +88,7 @@
 
                 <!-- Item 3 -->
                 <div class="gallery-item" onclick="openLightbox('imagen3.jpg', 'SHOW EN VIVO - HEADLINER')">
-                    <img src="imagen3.jpg
-                    " alt="En Vivo">
+                    <img src="imagen3.jpg" alt="En Vivo">
                     <div class="gallery-overlay">
                         <div class="overlay-content">
                             <span class="tag">LIVE PERFORMANCE</span>
@@ -239,9 +238,130 @@
             </div>
         </section>
 
+        <div id="seccion-tour" class="tour-container" style="display: none;">
+            <div class="tour-header">
+                <h2 class="tour-title">PRÓXIMOS EVENTOS</h2>
+                <p class="tour-subtitle">Asegura tu lugar en las próximas experiencias en vivo.</p>
+            </div>
 
+            <div class="tour-grid">
+                <!-- Evento 1 -->
+                <div class="tour-card">
+                    <div class="tour-date-box">
+                        <span class="tour-day">15</span>
+                        <span class="tour-month">AGO</span>
+                    </div>
+                    <div class="tour-info">
+                        <h3>Medellín Live Session</h3>
+                        <p class="tour-location"><i class="fas fa-map-marker-alt"></i> Medellín, Colombia</p>
+                        <p class="tour-venue">Centro de Espectáculos</p>
+                    </div>
+                    <div class="tour-action">
+                        <span class="tour-status available">¡Disponibles!</span>
+                        <a href="#" class="btn-ticket">Comprar Boletas</a>
+                    </div>
+                </div>
 
-    <!-- Lightbox Visor Épico de Pantalla Completa -->
+                <!-- Evento 2 -->
+                <div class="tour-card">
+                    <div class="tour-date-box">
+                        <span class="tour-day">28</span>
+                        <span class="tour-month">AGO</span>
+                    </div>
+                    <div class="tour-info">
+                        <h3>Barranquilla Electric Night</h3>
+                        <p class="tour-location"><i class="fas fa-map-marker-alt"></i> Barranquilla, Atlántico</p>
+                        <p class="tour-venue">Terraza Club</p>
+                    </div>
+                    <div class="tour-action">
+                        <span class="tour-status available">¡Disponibles!</span>
+                        <a href="#" class="btn-ticket">Comprar Boletas</a>
+                    </div>
+                </div>
+
+                <!-- Evento 3 -->
+                <div class="tour-card sold-out">
+                    <div class="tour-date-box">
+                        <span class="tour-day">10</span>
+                        <span class="tour-month">SEP</span>
+                    </div>
+                    <div class="tour-info">
+                        <h3>Bogotá Urban Fest</h3>
+                        <p class="tour-location"><i class="fas fa-map-marker-alt"></i> Bogotá D.C., Colombia</p>
+                        <p class="tour-venue">Movistar Arena</p>
+                    </div>
+                    <div class="tour-action">
+                        <span class="tour-status">Agotado</span>
+                        <a href="#" class="btn-ticket disabled">Sold Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="seccion-contacto" class="contact-container" style="display: none;">
+            <div class="contact-header">
+                <h2 class="contact-title">CONEXIÓN DIRECTA</h2>
+                <p class="contact-subtitle">Contrataciones, colaboraciones y booking oficial. Sígueme en mis redes.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Columna 1: Enlaces a Redes Sociales -->
+                <div class="social-card">
+                    <h3>REDES OFICIALES</h3>
+                    <p class="social-desc">Conéctate conmigo en todas las plataformas y sé parte de la comunidad.</p>
+                    
+                    <div class="social-links-grid">
+                        <!-- Instagram -->
+                        <a href="https://instagram.com" target="_blank" class="social-btn instagram">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="https://tiktok.com" target="_blank" class="social-btn tiktok">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TikTok</span>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="https://youtube.com" target="_blank" class="social-btn youtube">
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube</span>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="https://facebook.com" target="_blank" class="social-btn facebook">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+
+                    <div class="direct-booking">
+                        <p><i class="fas fa-envelope"></i> <strong>Booking & Management:</strong></p>
+                        <a href="mailto:contacto@louisbutron.com" class="email-link">contacto@louisbutron.com</a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Formulario de Mensajes Directos -->
+                <div class="form-card">
+                    <h3>ENVÍA UN MENSAJE</h3>
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.');">
+                        <div class="input-group">
+                            <label for="nombre">Tu Nombre</label>
+                            <input type="text" id="nombre" placeholder="Ej. Carlos Mendoza" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Correo Electrónico</label>
+                            <input type="email" id="email" placeholder="tucorreo@email.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="mensaje">Mensaje / Propuesta</label>
+                            <textarea id="mensaje" rows="4" placeholder="Escribe los detalles de tu proyecto o evento..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Enviar Mensaje <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox Visor Épico de Pantalla Completa -->
         <div id="epic-lightbox">
             <div class="lightbox-container" onclick="event.stopPropagation()">
                 <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
@@ -254,9 +374,8 @@
         <div class="floating-status">
             NUEVO TEMA: "LAGOS NIGHTS" DISPONIBLE
         </div>
-    </div>
 
-    
+    </div>
 
     <!-- Librerías de Three.js y Post-Procesado estables -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -268,7 +387,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
     
     <script src="main.js"></script>
-   <script>
+    <script>
         // Lógica del Preloader Épico
         window.addEventListener('load', () => {
             let percentageElem = document.getElementById('loader-percentage');
@@ -302,30 +421,36 @@
             }, 30);
         });
 
-        // Control de Secciones (Inicio / Galería / Música) unificado
         function showSection(sectionName) {
             const heroEpic = document.querySelector('.hero-epic');
             const gallerySec = document.querySelector('#seccion-galeria');
-            const musicSec = document.querySelector('#seccion-musica'); // <-- Sección de música agregada
+            const musicSec = document.querySelector('#seccion-musica');
+            const tourSec = document.querySelector('#seccion-tour');
+            const contactSec = document.querySelector('#seccion-contacto');
             const menuItems = document.querySelectorAll('.side-nav .menu-item');
 
             menuItems.forEach(item => item.classList.remove('active'));
             
-            // Ocultamos todas las secciones principales por defecto
+            // Ocultar todas las secciones principales
             if(heroEpic) heroEpic.style.display = 'none';
             if(gallerySec) gallerySec.style.display = 'none';
             if(musicSec) musicSec.style.display = 'none';
+            if(tourSec) tourSec.style.display = 'none';
+            if(contactSec) contactSec.style.display = 'none';
 
-            // Mostramos la sección correspondiente según el clic
+            // Mostrar la sección seleccionada
             if (sectionName === 'inicio') {
                 if(heroEpic) heroEpic.style.display = 'flex';
             } else if (sectionName === 'galeria') {
                 if(gallerySec) gallerySec.style.display = 'flex';
             } else if (sectionName === 'musica') {
-                if(musicSec) musicSec.style.display = 'flex'; // <-- Activamos la visualización de música
+                if(musicSec) musicSec.style.display = 'flex';
+            } else if (sectionName === 'tour') {
+                if(tourSec) tourSec.style.display = 'flex';
+            } else if (sectionName === 'contacto') {
+                if(contactSec) contactSec.style.display = 'flex';
             }
 
-            // Activa visualmente el botón presionado de forma segura
             if(event && event.target) {
                 event.target.classList.add('active');
             }
