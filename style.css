@@ -1366,3 +1366,60 @@ a.floating-status:hover {
     box-shadow: 0 0 30px rgba(0, 255, 204, 0.7);
     transform: translateY(-2px) scale(1.03);
 }
+
+
+/* --- ESTILO DE VIDRIO ESMERILADO PARA LOS ENLACES (MENÚ LATERAL) --- */
+.side-nav .menu-item {
+    background: rgba(255, 255, 255, 0.03); /* Fondo translúcido sutil */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.06); /* Borde muy fino */
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    writing-mode: horizontal-tb;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- EFECTO AL PASAR EL CURSOR Y EN EL ELEMENTO ACTIVO --- */
+.side-nav .menu-item:hover, 
+.side-nav .menu-item.active {
+    background: rgba(0, 255, 204, 0.08); /* Destello sutil en tono cian */
+    border-color: rgba(0, 255, 204, 0.35); /* Borde brillante */
+    color: #00ffcc;
+    transform: translateX(6px);
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.15); /* Brillo neón difuminado */
+}
+
+/* --- ANIMACIÓN DE FLOTACIÓN SUTIL PARA LOS ENLACES --- */
+.side-nav .menu-item {
+    animation: menuFloat 4s ease-in-out infinite;
+}
+
+/* Desplazamos ligeramente los tiempos de cada elemento para que no floten todos rígidos al mismo tiempo */
+.side-nav .menu-item:nth-child(1) { animation-delay: 0s; }
+.side-nav .menu-item:nth-child(2) { animation-delay: 0.6s; }
+.side-nav .menu-item:nth-child(3) { animation-delay: 1.2s; }
+.side-nav .menu-item:nth-child(4) { animation-delay: 1.8s; }
+.side-nav .menu-item:nth-child(5) { animation-delay: 2.4s; }
+
+@keyframes menuFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-4px); /* Sube suavemente 4 píxeles */
+    }
+}
+
+/* --- MOVER EL MENÚ LATERAL A LA IZQUIERDA SOLO EN ESCRITORIO --- */
+@media screen and (min-width: 769px) {
+    .side-nav {
+        margin-left: -20px; /* Ajusta este valor (ej. -15px, -25px) según qué tan a la izquierda los quieras llevar */
+    }
+}
